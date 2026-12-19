@@ -1,0 +1,344 @@
+/* The same clock drives the overlay fade and the first Home entrance. */
+:root {
+  --intro-hold: 1060ms;
+  --intro-fade: 660ms;
+  --home-start: 0ms;
+  --ease-out: cubic-bezier(.19, .76, .26, 1);
+}
+
+.loading-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #020e11;
+}
+
+html[data-portfolio-intro] {
+  --home-start: calc(var(--intro-hold) + 210ms);
+}
+
+html[data-portfolio-intro] .loading-screen {
+  display: flex;
+  animation: intro-depart var(--intro-fade) cubic-bezier(.52, 0, .24, 1) var(--intro-hold) forwards;
+}
+
+/* The decorative nebula only downloads when the intro is shown. */
+.loader-space {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at center, #010708cf 4%, #01101180 37%, transparent 78%),
+    linear-gradient(120deg, #041c1d33 15%, transparent 65%, #07100f55),
+    url('/images/loader-background.webp') center / cover;
+  animation: intro-camera 1750ms cubic-bezier(.28, .1, .28, 1) both;
+}
+
+.loading-center {
+  position: relative;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  animation: intro-soften 340ms ease-in var(--intro-hold) forwards;
+}
+
+.black-hole {
+  position: relative;
+  width: min(600px, 88vw, 69svh);
+  aspect-ratio: 600 / 324;
+  display: grid;
+  place-items: center;
+  animation: orbit-arrive 970ms var(--ease-out) both;
+}
+
+.orbit-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.orbit-stream {
+  stroke-dasharray: 10 8 1 3 3 75;
+  stroke-dashoffset: -8;
+  animation: disk-current 2650ms linear 1;
+}
+
+.orbit-stream-far {
+  stroke-dasharray: 7 7 1 5 3 77;
+  animation-direction: reverse;
+}
+
+.black-hole > span {
+  position: relative;
+  line-height: 1;
+  font-weight: 650;
+  font-size: min(116px, 17vw, 13.35svh);
+  transform: translateY(-6%);
+  color: white;
+  text-shadow: 0 0 18px #97ffed48;
+  animation: logo-light 1100ms var(--ease-out) both;
+}
+
+.loading-copy {
+  position: absolute;
+  top: 106%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.35vw, 23px);
+  color: #fff;
+  font-size: clamp(12px, 1.55vw, 25px);
+  letter-spacing: .36em;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px #000;
+  animation: intro-caption 650ms var(--ease-out) 120ms both;
+}
+
+.loading-copy span { color: #28efda; }
+.loading-copy i {
+  width: clamp(24px, 4.6vw, 75px);
+  height: 2px;
+  margin: 0 .45em;
+  background: linear-gradient(90deg, transparent, #51e7dca8);
+}
+.loading-copy i:last-child { transform: scaleX(-1); }
+
+/* Sparse points twinkle at independent rates. No scroll or pointer tracking. */
+.star-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.star-layer i {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fffcf4;
+  box-shadow: 0 0 5px 1px #ffdfa3a8, 0 0 13px 2px #ffc56552;
+  animation: star-light var(--period) ease-in-out var(--phase) infinite;
+}
+
+.loading-screen .star-layer i {
+  box-shadow: 0 0 6px 1px #abfffbba, 0 0 16px 2px #4effdc80;
+  animation-duration: 2.2s;
+  animation-iteration-count: 6;
+}
+
+.star-layer i:nth-child(4n + 3)::before,
+.star-layer i:nth-child(4n + 3)::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - .5px);
+  left: -260%;
+  width: 620%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+}
+.star-layer i:nth-child(4n + 3)::after { transform: rotate(90deg); }
+
+.hero-background {
+  transform-origin: 57% 48%;
+  animation: nebula-flight 23s cubic-bezier(.42, 0, .58, 1) -7s infinite alternate;
+}
+
+/* Slow camera movement, with faster stars in the foreground. All paths are
+   independent of pointer and scroll position. */
+.space-depth {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.far-stars, .near-stars {
+  position: absolute;
+  inset: -4%;
+  background-image: url('/images/stars.svg');
+  transform-origin: 57% 48%;
+}
+
+.far-stars {
+  background-size: 720px 540px;
+  opacity: .68;
+  animation: distant-flight 29s ease-in-out -11s infinite alternate;
+}
+
+.near-stars {
+  background-size: 1060px 795px;
+  background-position: 75% 63%;
+  animation: foreground-flight 17s ease-in-out -6s infinite alternate;
+}
+
+.hero-section .star-layer {
+  transform-origin: 57% 48%;
+  animation: star-drift 19s ease-in-out -9s infinite alternate;
+}
+
+.meteor {
+  position: absolute;
+  top: 14%;
+  left: 68%;
+  width: clamp(56px, 8vw, 130px);
+  height: 1px;
+  transform-origin: left;
+  background: linear-gradient(90deg, #fffbed, #ffd89199 18%, transparent);
+  opacity: 0;
+  animation: meteor-flight 13s linear calc(var(--home-start) + 1.15s) infinite;
+}
+
+.meteor::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fffbf2;
+  box-shadow: 0 0 5px 1px #fff2d4, 0 0 13px 2px #ffb03299;
+}
+
+.hero-copy h1 span, .hero-identity, .hero-socials, .portrait-frame, .gold-divider {
+  animation: hero-rise 780ms var(--ease-out) backwards;
+  animation-delay: calc(var(--home-start) + var(--stagger, 0ms));
+}
+
+.hero-copy h1 span:nth-child(2) { --stagger: 85ms; }
+.hero-copy { text-shadow: 0 2px 14px #120700aa; }
+.hero-identity { --stagger: 275ms; }
+.hero-socials { --stagger: 355ms; }
+.hero-socials:focus-within { animation: none; }
+.hero-socials a { transition: transform 240ms var(--ease-out), background-color 240ms, box-shadow 240ms; }
+.hero-socials a:hover { transform: translateY(-2px); }
+.hero-socials a:active { transform: translateY(0); }
+
+.gold-divider {
+  --stagger: 170ms;
+  animation-name: rule-draw;
+  animation-duration: 900ms;
+  transform-origin: left center;
+}
+.gold-divider::after {
+  animation: rule-light 1.1s var(--ease-out) calc(var(--home-start) + 210ms) backwards;
+}
+
+.portrait-frame {
+  --stagger: 85ms;
+  animation-name: portrait-arrive;
+  animation-duration: 960ms;
+  overflow: visible;
+}
+.portrait-frame .portrait { border-radius: 50%; }
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 10px 1px #ffdda1, 0 0 35px 7px #ffb32997;
+  animation: halo-breathe 6.5s ease-in-out infinite;
+}
+
+@keyframes intro-camera {
+  from { transform: scale(1); }
+  to { transform: scale(1.046); }
+}
+@keyframes orbit-arrive {
+  from { transform: scale(.92); opacity: .42; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes disk-current { to { stroke-dashoffset: -108; } }
+@keyframes logo-light {
+  0% { opacity: .35; transform: translateY(-6%) scale(.88); }
+  60% { opacity: 1; text-shadow: 0 0 22px #8af9ef7a; }
+  100% { opacity: 1; transform: translateY(-6%) scale(1); }
+}
+@keyframes intro-caption {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes intro-depart {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.055); visibility: hidden; pointer-events: none; }
+}
+@keyframes intro-soften {
+  to { opacity: 0; }
+}
+@keyframes hero-rise {
+  from { transform: translateY(13px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes rule-draw {
+  from { transform: scaleX(.08); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes rule-light {
+  from { transform: translateX(-90%); opacity: 0; }
+  50% { opacity: 1; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes portrait-arrive {
+  from { transform: scale(.97); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes star-light {
+  0%, 100% { opacity: .24; transform: scale(.76); }
+  46% { opacity: .95; transform: scale(1.12); }
+  75% { opacity: .48; transform: scale(.9); }
+}
+@keyframes nebula-flight {
+  from { transform: translate3d(1.1%, .7%, 0) scale(1.042); }
+  to { transform: translate3d(-1.9%, -1.3%, 0) scale(1.144); }
+}
+@keyframes distant-flight {
+  from { transform: translate3d(2%, 1%, 0) scale(1); }
+  to { transform: translate3d(-6%, -3%, 0) scale(1.26); }
+}
+@keyframes foreground-flight {
+  from { transform: translate3d(2.6%, 0, 0) scale(1); opacity: .46; }
+  to { transform: translate3d(-9%, -4.5%, 0) scale(1.38); opacity: .84; }
+}
+@keyframes star-drift {
+  from { transform: translate3d(2%, 1%, 0) scale(.98); }
+  to { transform: translate3d(-5%, -2%, 0) scale(1.14); }
+}
+@keyframes meteor-flight {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-19deg) scaleX(.25); }
+  2% { opacity: .8; }
+  6% { opacity: .65; transform: translate3d(-18vw, 6.2vw, 0) rotate(-19deg) scaleX(1); }
+  11%, 100% { opacity: 0; transform: translate3d(-33vw, 11.4vw, 0) rotate(-19deg) scaleX(.25); }
+}
+@keyframes halo-breathe { 0%, 100% { opacity: .16; } 50% { opacity: .63; } }
+
+@media (max-width: 600px) {
+  .hero-section .hero-shade {
+    background: radial-gradient(ellipse 89% 36% at 50% 61%, #090300ad, transparent),
+                linear-gradient(0deg, #0007, #0002);
+  }
+  .loading-copy { letter-spacing: .25em; }
+  .loading-copy i { display: none; }
+  .gold-divider { transform-origin: center; }
+  .far-stars { background-size: 545px 409px; }
+  .near-stars { background-size: 740px 555px; }
+  .meteor { top: 12%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-portfolio-intro] .loading-screen { display: none; }
+  .hero-section *, .hero-section *::before, .hero-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero-socials a:hover { transform: none; }
+  .portrait-frame::before { opacity: .28; }
+}
