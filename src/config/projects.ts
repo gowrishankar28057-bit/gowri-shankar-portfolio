@@ -57,3 +57,5 @@ export const projects: Project[] = [
     source: "manual",
   },
 ];
+
+export const totalProjects = projects.length + projectsUnderDeployment;

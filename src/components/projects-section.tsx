@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { ChevronDown, CloudUpload, CodeXml, Search, X } from "lucide-react";
-import { projectsUnderDeployment } from "@/config/projects";
+import { projectsUnderDeployment, totalProjects } from "@/config/projects";
 import type { Project } from "@/types/project";
 import { RepositoryCard } from "./repository-card";
 import { Reveal } from "./reveal";
@@ -66,7 +66,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
           </div>
         )}
         <p className="project-count" role="status">
-          {visible.length} {visible.length === 1 ? "project" : "projects"}{category !== "All Projects" ? ` · ${category}` : ""}
+          Showing {visible.length} of {totalProjects} projects{category !== "All Projects" ? ` · ${category}` : ""}
         </p>
         {projectsUnderDeployment > 0 && (
           <p className="deployment-note">

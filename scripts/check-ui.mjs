@@ -43,8 +43,16 @@ const category = async (text) => {
 
 await render(React.createElement(MotionConfig, { reducedMotion: "always" }, React.createElement(ProjectsSection, { projects })));
 check("only the four resume projects render with exact links", () => assert.deepEqual(cards().map((card) => card.getAttribute("href")), projects.map((project) => project.html_url)));
+check("the portfolio distinguishes linked projects from those awaiting upload", () => {
+  assert.equal(document.querySelector(".project-count").textContent, "Showing 4 of 20 projects");
+  assert.match(document.querySelector(".deployment-note").textContent, /16 projects are currently under deployment and awaiting upload to GitHub/);
+});
 await input("privacy");
-check("search matches the resume project description", () => { assert.equal(cards().length, 1); assert.match(cards()[0].textContent, /PROCOGNITO/); });
+check("search matches the resume project description and keeps the overall total", () => {
+  assert.equal(cards().length, 1);
+  assert.match(cards()[0].textContent, /PROCOGNITO/);
+  assert.equal(document.querySelector(".project-count").textContent, "Showing 1 of 20 projects");
+});
 await input("");
 await category("AI & ML");
 check("category filter returns NIYAMNETRA and Silent Voice", () => assert.deepEqual(cards().map((card) => card.querySelector(".repository-name").textContent), ["NIYAMNETRA", "Silent Voice"]));

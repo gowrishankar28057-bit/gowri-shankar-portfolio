@@ -9,7 +9,7 @@
 
 ## Project links and interface behavior
 
-`npm test` completed successfully with 11 checks in a simulated DOM:
+`npm test` completed successfully with 12 checks in a simulated DOM.
 
 1. Exactly four resume projects render, with their exact GitHub destinations.
 2. Search matches the resume descriptions.
@@ -22,6 +22,7 @@
 9. The mobile menu toggle updates its accessible expanded state.
 10. Escape closes the menu and restores focus.
 11. The resume anchor has the actual PDF path and a download attribute.
+12. The project count shows 4 of 20 with 16 awaiting upload, and the total stays at 20 during search.
 
 These checks execute component behavior. They do not validate the CSS layout or the operating system’s download UI.
 

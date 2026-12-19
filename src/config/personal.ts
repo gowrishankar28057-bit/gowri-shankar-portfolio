@@ -1,4 +1,4 @@
-import { projects, projectsUnderDeployment } from "./projects";
+import { totalProjects } from "./projects";
 
 export const personal = {
   name: "Gowri Shankar M",
@@ -18,7 +18,7 @@ export const personal = {
     researchgate: null as string | null,
   },
   stats: [
-    { value: projects.length + projectsUnderDeployment, suffix: "", label: "Projects", icon: "code" },
+    { value: totalProjects, suffix: "", label: "Projects", icon: "code" },
     { value: 28, suffix: "+", label: "Hackathons Attended", icon: "trophy" },
     { value: 6, suffix: "", label: "Hackathons Won", icon: "trophy" },
     { value: 1, suffix: "", label: "Research Paper", icon: "paper" },
