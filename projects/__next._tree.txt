@@ -1,0 +1,6 @@
+:HL["/gowri-shankar-portfolio/_next/static/css/884ffcc9c1b15815.css","style"]
+:HL["/gowri-shankar-portfolio/fonts/italiana.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+:HL["/gowri-shankar-portfolio/fonts/inter.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"projects","h":96,"c":"$Q2"}]]
+0:{"b":"wQKaUluj2UFJEotnFMNLa","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
